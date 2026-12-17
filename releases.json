@@ -1,5 +1,20 @@
 {
-  "app": "DepoPlus",
-  "latest": null,
-  "archive": []
+    "app":  "DepoPlus",
+    "latest":  {
+                   "version":  "26.11.213",
+                   "build":  23,
+                   "date":  "2026-12-17",
+                   "channel":  "test",
+                   "sizeMB":  52.5,
+                   "files":  {
+                                 "apk":  "latest/uyumsoft_release.apk",
+                                 "zip":  "latest/uyumsoft_release.zip"
+                             },
+                   "notes":  [
+
+                             ]
+               },
+    "archive":  [
+
+                ]
 }
