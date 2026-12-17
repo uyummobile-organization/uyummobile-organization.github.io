@@ -1,0 +1,26 @@
+{
+  "versionNumber": "2.1.4",
+  "notes": [
+    {
+      "item": "Uygulama yeni versiyonuyla Armoni servisleriyle çalışır hale getirildi."
+    },
+    {
+      "item": "El Terminali Ekran Yetkisi ekranındaki yetki ağacına göre ana menünün gruplanması çalışması yapıldı."
+    },
+    {
+      "item": "İş yeri profil tanımından varsayılan Firma/İş Yeri/Depo bilgileri getirildi."
+    },
+    {
+      "item": "İş yeri profil tanımından varsayılan hareket kodları getirildi."
+    },
+    {
+      "item": "Sevk Emri Üzerinden Sevk ekranına ambalaj çözme özelliği eklendi."
+    },
+    {
+      "item": "Ayarlar ekranından servislere uygun en güncel uygulama versiyonun indirilebilmesi için çalışma yapıldı."
+    },
+    {
+      "item": "Tasarımsal ve genel iyileştirmeler yapıldı."
+    }
+  ]
+}
