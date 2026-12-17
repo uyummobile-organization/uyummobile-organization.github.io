@@ -16,5 +16,15 @@
                },
     "archive":  [
 
-                ]
+                ],
+    "test":  {
+                 "version":  "26.11.213",
+                 "build":  24,
+                 "date":  "2026-12-17 13:52",
+                 "sizeMB":  52.5,
+                 "files":  {
+                               "apk":  "test/app-debug.apk",
+                               "zip":  "test/app-debug.zip"
+                           }
+             }
 }
