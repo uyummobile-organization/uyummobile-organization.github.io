@@ -13,7 +13,8 @@
                                  "web":  "web/"
                              },
                    "notes":  [
-                             "El terminalinde sevk emrinden irsaliye oluştururken nakliye şekli ve nakliyeci bilgileri otomatik doldurulur. Siparişte boş olan alanlar sevk emrinden alınır. Terminalde farklı bir seçim yaparsanız irsaliyeye sizin seçiminiz yazılır."
+                             "El terminalinde sevk emrinden irsaliye oluştururken nakliye şekli ve nakliyeci bilgileri otomatik doldurulur. Siparişte boş olan alanlar sevk emrinden alınır. Terminalde farklı bir seçim yaparsanız irsaliyeye sizin seçiminiz yazılır.",
+                             "Sevk Emri Üzerinden Sevk ekranında kalan miktar okutma yaptıkça güncellenir. Ayarlardan “Okutulan Satır Üste Taşınsın” seçeneğini açarsanız kısmi okutulan satırlar üste, tamamlananlar listenin sonuna taşınır."
                              ]
                },
     "archive":  [
