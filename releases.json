@@ -1,5 +1,12 @@
 {
     "app":  "DepoPlus",
+    "versionNotes":  {
+                         "26.12.213":  [
+                                           "El terminalinde sevk emrinden irsaliye oluştururken nakliye şekli ve nakliyeci bilgileri otomatik doldurulur. Siparişte boş olan alanlar sevk emrinden alınır. Terminalde farklı bir seçim yaparsanız irsaliyeye sizin seçiminiz yazılır.",
+                                           "Sevk Emri Üzerinden Sevk ekranında kalan miktar okutma yaptıkça güncellenir. Ayarlardan “Okutulan Satır Üste Taşınsın” seçeneğini açarsanız kısmi okutulan satırlar üste, tamamlananlar listenin sonuna taşınır.",
+                                           "Windows uygulaması artık güncelle butonuyla kendini güncelleyebilir: yeni sürüm indirilir, kurulur ve uygulama otomatik olarak yeniden açılır."
+                                       ]
+                     },
     "latest":  {
                    "version":  "26.12.213",
                    "build":  24,
