@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Etiket tasarımı ve yazdırma | DepoPlus yardım</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#202637;font:17px/1.65 system-ui,sans-serif;background:#f6f7f9}
+header{background:#fff;border-bottom:1px solid #e2e4e9}nav,main{max-width:870px;margin:auto;padding:18px 24px}nav{display:flex;align-items:center;justify-content:space-between}
+a{color:#aa182c;font-weight:600;text-underline-offset:4px}h1,h2{line-height:1.18;letter-spacing:-.03em}h1{font-size:clamp(32px,6vw,48px);margin:22px 0}h2{font-size:24px;margin:0 0 16px}
+section{background:white;border:1px solid #e2e4e9;border-radius:16px;padding:clamp(16px,4vw,32px);margin:20px 0}
+#etiket-indir{display:inline-block;color:white;background:#be1e32;border-radius:9px;padding:12px 20px;text-decoration:none}
+#etiket-durum,small{display:block;font-size:14px;color:#545e70;overflow-wrap:anywhere}li{margin:9px 0}ol,ul{padding-left:22px}code{overflow-wrap:anywhere;background:#eff1f4;padding:2px 4px}summary{cursor:pointer;font-weight:600}details{padding:12px 0;border-top:1px solid #eee}
+</style>
+</head>
+<body>
+<header><nav><a href="../#etiket">← DepoPlus</a><img src="../assets/uyumsoft-logo.svg" width="115" alt="Uyumsoft"></nav></header>
+<main>
+<h1>Etiket tasarımı ve yazdırma</h1>
+<p>Etiketi hazırlayacağınız bilgisayara <strong>Barkod Tasarım</strong> uygulamasını, yazıcının bağlı olduğu bilgisayara <strong>Yazdırma Sunucusu</strong> uygulamasını kurun. Aynı bilgisayarda ikisini birlikte kullanabilirsiniz.</p>
+<section id="indir">
+<h2>Windows için kurulum</h2>
+<p>64 bit Windows 10 veya 11 kullanın. Kurulum dosyası DevExpress bileşenlerini, .NET Framework 4.8 ve WebView2 kurulum paketlerini içerir. Eksik bileşenler için Windows yönetici onayı isteyebilir.</p>
+<a id="etiket-indir" href="#indir">UyumsoftLabelSetup.exe indir · 382 MB</a>
+<p id="etiket-durum" role="status" aria-live="polite">Dosya doğrulanıp kaydedilene kadar sayfayı açık tutun.</p>
+<noscript>Kurulum dosyasını indirmek için JavaScript’i etkinleştirin.</noscript>
+<small>SHA-256 · e7798db7811dc0eae86c7c5f44364068fc303d4d1efce6126c5193791e5fd421</small>
+</section>
+<section>
+<h2>1. Uygulamaları ve klasörü seçin</h2>
+<p>İndirdiğiniz dosyayı açın. İki uygulama da seçili gelir. İstemediğiniz uygulamanın işaretini kaldırın. Varsayılan klasör sistem sürücüsündeki <code>Uyumsoft</code> klasörüdür. Başka bir konum için <b>Gözat</b> düğmesini kullanın. Yazma izniniz olan bir klasör seçin.</p>
+<h2>2. Ortak bağlantıyı tanımlayın</h2>
+<ul>
+<li><b>PostgreSQL</b> için sunucu adresini, portu (genellikle 5432) ve veritabanı adını girin.</li>
+<li><b>Oracle</b> için sunucu adresini, portu (genellikle 1521) ve servis adını girin.</li>
+<li><b>Bulut</b> için ERP adresini https:// ile başlayacak şekilde girin. Uygulama servis yolunu kendisi ekler.</li>
+</ul>
+<p>Kullanıcı adını ve şifreyi girip <b>Bağlantıyı test et</b> düğmesine basın. Kurulum devam ederken aynı kontrol otomatik yapılır. Bağlantı kurulamazsa uyarıyı onaylayarak kurulumu bitirebilirsiniz. Etiketleri kullanmadan önce bağlantıyı düzeltin.</p>
+<p><b>Dizayn tablosu yok</b> uyarısında <b>Hayır</b> ile geri dönün. <b>Tablo betiğini göster → Kopyala</b> yoluyla <code>zapd_label_design</code> betiğini veritabanı yöneticinize iletin. Yönetici doğru şemayı ve yetkileri kontrol ettikten sonra testi tekrarlayın. Kurulum betiği çalıştırmaz.</p>
+<h2>3. Yazdırma Sunucusu’nu ayarlayın</h2>
+<p>Rapor servis adresini girin. Yazdırma portunu DepoPlus’taki yazıcı portuyla aynı seçin. Varsayılan değer <b>8888</b>. Sunucunun oturum açıldığında çalışması ve açılınca istekleri dinlemesi için iki seçeneği de işaretleyin.</p>
+<p><b>Kur / Güncelle</b> düğmesine basın. Bittiğinde uygulamaları açabilir veya masaüstü kısayollarını kullanabilirsiniz.</p>
+</section>
+<section>
+<h2>İlk etiketi yazdırın</h2>
+<ol>
+<li>Windows’tan bir test sayfası yazdırarak yazıcıyı kontrol edin.</li>
+<li>Barkod Tasarım’da etiketinizi hazırlayıp önizleyin ve kaydedin. Etiketin adını not alın.</li>
+<li>Yazdırma Sunucusu’nu açın. Yazıcının listede göründüğünden ve sunucunun dinlemeye başladığından emin olun.</li>
+<li>DepoPlus’ta yazıcı bilgisayarının yerel IP adresini, aynı portu ve Windows’taki yazıcı adını kullanın. Kaydettiğiniz tasarımla tek etiket basarak deneyin.</li>
+</ol>
+<details><summary>Yazdırma isteği ulaşmıyor</summary><p>IP adresini, portu ve ağ bağlantısını karşılaştırın. Ağ yöneticinizden yalnızca güvenilir yerel cihazların bu TCP portuna erişebildiğini kontrol etmesini isteyin. Portu internete açmayın.</p></details>
+<details><summary>Bağlantı veya servis bilgileri değişti</summary><p>Uygulamaların ayarlarını ayrı ayrı güncelleyip yeniden açın. Her uygulama kendi klasöründeki config.xml dosyasını kullanır. Bu dosyaları paylaşmayın.</p></details>
+<details><summary>Nasıl günceller veya kaldırırım?</summary><p>Uygulamaları kapatın, yeni kurulumu açıp aynı klasörü ve güncellenecek uygulamaları seçin. Mevcut ayarlar korunur. Kaldırmak için Windows Ayarlar → Uygulamalar listesinden ilgili Uyumsoft uygulamasını seçin. Ayarlar ve kullanıcı dosyaları bilgisayarda kalır.</p></details>
+</section>
+</main>
+<script src="download.js"></script>
+</body></html>

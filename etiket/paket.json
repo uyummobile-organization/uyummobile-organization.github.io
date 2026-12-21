@@ -1,0 +1,30 @@
+{
+  "size": 381025280,
+  "sha256": "e7798db7811dc0eae86c7c5f44364068fc303d4d1efce6126c5193791e5fd421",
+  "parts": [
+    {
+      "file": "setup-00.part",
+      "sha256": "07706ffbddcc359043ef559c420d354a7373db3b0d329989218a2ed5a2a49223"
+    },
+    {
+      "file": "setup-01.part",
+      "sha256": "795c9771b4d0e0e2a0083598b7518017f3e3bdbfd75b019b0e17e050a8cf0b9b"
+    },
+    {
+      "file": "setup-02.part",
+      "sha256": "7e189bf104d98477b46697530f149aea937ab1a6c8acaa6afe513919be8c9972"
+    },
+    {
+      "file": "setup-03.part",
+      "sha256": "72230a9a478805ff9770d275ee30ecd82fe1e3ce9f0f023bcd1d3db60b5b6592"
+    },
+    {
+      "file": "setup-04.part",
+      "sha256": "6bfe2cc1927c0b77f57a7c9dee5e2b761d6e4cdb26ae65481f22c6c418fb9f30"
+    },
+    {
+      "file": "setup-05.part",
+      "sha256": "40c97ad02d4a5eea58037034711599dd445417ebdd105b1137fc34fb82837d1b"
+    }
+  ]
+}
