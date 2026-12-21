@@ -6,7 +6,7 @@ const CACHE_NAME = 'flutter-app-cache';
 const RESOURCES = {"assets/AssetManifest.bin": "c6984d802c9a74794d8c4ac625ab9389",
 "assets/AssetManifest.bin.json": "905b1a07950996676d740cd270fba859",
 "assets/AssetManifest.json": "6a2356cb54d74afce2cacdb421b56c8a",
-"assets/assets/buildno.txt": "10dfbdd4cec564ac0cf525cb1e6d9db5",
+"assets/assets/buildno.txt": "6af93a2133ca74514fee8e205000807d",
 "assets/assets/data/tempdata.json": "30a8df72ffdb125b76c662774c235a3b",
 "assets/assets/images/101-a.png": "cb57c67fc67bce8e6089296c763b141d",
 "assets/assets/images/101-b.png": "75476982c2cba82d7a0d55a411f5956d",
@@ -483,14 +483,14 @@ const RESOURCES = {"assets/AssetManifest.bin": "c6984d802c9a74794d8c4ac625ab9389
 "canvaskit/skwasm_heavy.wasm": "8034ad26ba2485dab2fd49bdd786837b",
 "favicon.png": "5dcef449791fa27946b3d35ad8803796",
 "flutter.js": "888483df48293866f9f41d3d9274a779",
-"flutter_bootstrap.js": "20641ef80766f467e0c9d1ce09f64b8f",
+"flutter_bootstrap.js": "4b980f79cd0776e0b2859b4e61669824",
 "icons/Icon-192.png": "ac9a721a12bbc803b44f645561ecb1e1",
 "icons/Icon-512.png": "96e752610906ba2a93c65f8abe1645f1",
 "icons/Icon-maskable-192.png": "c457ef57daa1d16f64b27b786ec2ea3c",
 "icons/Icon-maskable-512.png": "301a7604d45b3e739efc881eb04896ea",
 "index.html": "25d9c6b5eb813dfc1033a95cc35e867d",
 "/": "25d9c6b5eb813dfc1033a95cc35e867d",
-"main.dart.js": "a31d07ad1e8a582e4abb719a4d9e17ce",
+"main.dart.js": "35a36c355fd517a56b7e1b3c698a2ca3",
 "manifest.json": "d8f0598a7fac55668ee6d07e34807592",
 "splash/img/dark-1x.png": "b101bf285f5b11db553814077715d035",
 "splash/img/dark-2x.png": "35f03ac3a9bd50929bc8319e29914c14",
@@ -502,7 +502,7 @@ const RESOURCES = {"assets/AssetManifest.bin": "c6984d802c9a74794d8c4ac625ab9389
 "splash/img/light-4x.png": "08fdd104d071554e7e4b0f23b7a10622",
 "splash/splash.js": "123c400b58bea74c1305ca3ac966748d",
 "splash/style.css": "8632f66b778ab6afb1cdff5a5d50857a",
-"version.json": "d8f759d03e319d19c2475ba773b81ee6"};
+"version.json": "0cc403111ecfb0217989d6864d177925"};
 // The application shell files that are downloaded before a service worker can
 // start.
 const CORE = ["main.dart.js",
