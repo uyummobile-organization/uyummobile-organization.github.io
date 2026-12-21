@@ -157,6 +157,31 @@
     .chip:hover { border-color: var(--red); color: var(--red); }
     .empty { padding: 28px; text-align: center; color: var(--ink-3); }
 
+    /* Surum notlari modali */
+    .ver-link {
+      font: inherit; font-weight: 600; color: var(--red); background: none; border: 0; padding: 0; cursor: pointer;
+      text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; font-variant-numeric: tabular-nums;
+    }
+    .ver-link:hover, .ver-link:focus-visible { text-decoration-style: solid; }
+    dialog.notes-modal {
+      border: 0; border-radius: var(--radius); padding: 0; width: min(560px, calc(100% - 32px));
+      max-height: min(80vh, 640px); box-shadow: 0 30px 60px rgba(16,24,40,.25); color: var(--ink);
+    }
+    /* Baslik sabit kalir, yalnizca not listesi kayar. */
+    dialog.notes-modal[open] { display: flex; flex-direction: column; overflow: hidden; }
+    dialog.notes-modal::backdrop { background: rgba(16,24,40,.45); }
+    .nm-head { flex: none; display: flex; align-items: flex-start; gap: 16px; padding: 22px 24px 14px; border-bottom: 1px solid var(--line); }
+    .nm-head h3 { margin: 0; font-size: 18px; }
+    .nm-meta { margin: 4px 0 0; font-size: 13px; color: var(--ink-3); }
+    .nm-close {
+      margin-left: auto; flex: none; width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line);
+      background: #fff; font-size: 18px; line-height: 1; cursor: pointer; color: var(--ink-2);
+    }
+    .nm-close:hover { border-color: #c9cdd3; }
+    .nm-body { flex: 1 1 auto; min-height: 0; padding: 16px 24px 24px; overflow-y: auto; overscroll-behavior: contain; }
+    .nm-body ul { margin: 0; padding-left: 20px; color: var(--ink-2); }
+    .nm-body li { margin: 8px 0; }
+
     /* Kurulum */
     .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
     .step { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; position: relative; }
@@ -407,6 +432,17 @@
     </div>
   </footer>
 
+  <dialog id="notes-modal" class="notes-modal" aria-labelledby="notes-title">
+    <div class="nm-head">
+      <div>
+        <h3 id="notes-title"></h3>
+        <p id="notes-meta" class="nm-meta"></p>
+      </div>
+      <button type="button" class="nm-close" id="notes-close" aria-label="Kapat">&times;</button>
+    </div>
+    <div class="nm-body"><ul id="notes-list"></ul></div>
+  </dialog>
+
   <script>
     (function () {
       const $ = (id) => document.getElementById(id);
@@ -424,6 +460,41 @@
       };
 
       let archive = [];
+      let latestRel = null;
+      let versionNotes = {};
+
+      // Notlar surume gore releases.json "versionNotes" altinda tutulur; yoksa arsiv kaydindaki kopya.
+      function notesFor(ver) {
+        const n = versionNotes[ver];
+        if (Array.isArray(n) && n.length) return n;
+        const rec = [latestRel, ...archive].find((r) => r && r.version === ver && (r.notes || []).length);
+        return rec ? rec.notes : [];
+      }
+
+      function openNotes(ver) {
+        const notes = notesFor(ver);
+        const builds = [latestRel, ...archive].filter((r) => r && r.version === ver);
+        const nums = builds.map((r) => Number(r.build)).filter((n) => !isNaN(n)).sort((a, b) => a - b);
+        const dates = builds.map((r) => r.date).filter(Boolean).sort();
+        const parts = [];
+        if (nums.length) parts.push(nums.length === 1 ? "Build " + nums[0] : "Build " + nums[0] + "–" + nums[nums.length - 1]);
+        if (dates.length) {
+          const a = fmtDate(dates[0]), b = fmtDate(dates[dates.length - 1]);
+          parts.push(a === b ? a : a + " – " + b);
+        }
+        $("notes-title").textContent = ver + " sürüm notları";
+        $("notes-meta").textContent = parts.join(" · ");
+        $("notes-list").innerHTML = notes.map((n) => "<li>" + esc(n) + "</li>").join("");
+        $("notes-modal").showModal();
+      }
+
+      $("notes-close").addEventListener("click", () => $("notes-modal").close());
+      // Modalin disina (arka plana) tiklayinca kapanir.
+      $("notes-modal").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+      $("archive-body").addEventListener("click", (e) => {
+        const btn = e.target.closest(".ver-link");
+        if (btn) openNotes(btn.dataset.ver);
+      });
 
       function renderArchive(filter) {
         const q = (filter || "").trim().toLowerCase();
@@ -439,7 +510,9 @@
             (f.apk ? '<a class="chip" href="' + esc(f.apk) + '" download>APK</a>' : "") +
             (f.zip ? '<a class="chip" href="' + esc(f.zip) + '" download>Windows</a>' : "");
           return "<tr>" +
-            '<td class="v">' + esc(r.version) + "</td>" +
+            '<td class="v">' + (notesFor(r.version).length
+              ? '<button type="button" class="ver-link" data-ver="' + esc(r.version) + '" title="Sürüm notlarını göster">' + esc(r.version) + "</button>"
+              : esc(r.version)) + "</td>" +
             '<td class="hide-sm d">' + esc(r.build ?? "—") + "</td>" +
             '<td class="d">' + esc(fmtDate(r.date)) + "</td>" +
             '<td class="dl">' + (links || "—") + "</td>" +
@@ -480,6 +553,8 @@
             ? notes.map((n) => "<li>" + esc(n) + "</li>").join("")
             : "<li>" + (L.version ? "Sürüm notu girilmemiş." : "Henüz yayınlanmış sürüm yok.") + "</li>";
 
+          latestRel = data.latest || null;
+          versionNotes = data.versionNotes || {};
           archive = (data.archive || []).slice();
           renderArchive("");
         })
