@@ -41,7 +41,7 @@
     "test":  {
                  "version":  "26.12.213",
                  "build":  25,
-                 "date":  "2026-12-21 10:41",
+                 "date":  "2026-12-21 13:32",
                  "sizeMB":  52.5,
                  "files":  {
                                "apk":  "test/app-debug.apk",
