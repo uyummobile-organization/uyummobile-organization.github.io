@@ -11,6 +11,10 @@ a{color:#aa182c;font-weight:600;text-underline-offset:4px}h1,h2{line-height:1.18
 section{background:white;border:1px solid #e2e4e9;border-radius:16px;padding:clamp(16px,4vw,32px);margin:20px 0}
 #etiket-indir{display:inline-block;color:white;background:#be1e32;border-radius:9px;padding:12px 20px;text-decoration:none}
 #etiket-durum,small{display:block;font-size:14px;color:#545e70;overflow-wrap:anywhere}li{margin:9px 0}ol,ul{padding-left:22px}code{overflow-wrap:anywhere;background:#eff1f4;padding:2px 4px}summary{cursor:pointer;font-weight:600}details{padding:12px 0;border-top:1px solid #eee}
+h3{font-size:18px;line-height:1.3;margin:28px 0 8px}h1.bolum{font-size:clamp(26px,5vw,36px);margin:52px 0 16px}[id]{scroll-margin-top:16px}
+pre{overflow-x:auto;background:#eff1f4;border-radius:9px;padding:14px 16px;font-size:13.5px;line-height:1.55}pre code{background:none;padding:0;overflow-wrap:normal}
+.tablo{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15.5px}th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid #e2e4e9}td:first-child{width:45%}
+.onemli{background:#fbe8eb;border-left:4px solid #be1e32;border-radius:9px;padding:14px 18px}
 </style>
 </head>
 <body>
@@ -18,6 +22,7 @@ section{background:white;border:1px solid #e2e4e9;border-radius:16px;padding:cla
 <main>
 <h1>Etiket tasarımı ve yazdırma</h1>
 <p>Etiketi hazırlayacağınız bilgisayara <strong>Barkod Tasarım</strong> uygulamasını, yazıcının bağlı olduğu bilgisayara <strong>Yazdırma Sunucusu</strong> uygulamasını kurun. Aynı bilgisayarda ikisini birlikte kullanabilirsiniz.</p>
+<p><a href="#eirsaliye">e-İrsaliye gönderme ve yazdırma ayarları ↓</a></p>
 <section id="indir">
 <h2>Windows için kurulum</h2>
 <p>64 bit Windows 10 veya 11 kullanın. Kurulum dosyası DevExpress bileşenlerini, .NET Framework 4.8 ve WebView2 kurulum paketlerini içerir. Eksik bileşenler için Windows yönetici onayı isteyebilir.</p>
@@ -52,6 +57,110 @@ section{background:white;border:1px solid #e2e4e9;border-radius:16px;padding:cla
 <details><summary>Yazdırma isteği ulaşmıyor</summary><p>IP adresini, portu ve ağ bağlantısını karşılaştırın. Ağ yöneticinizden yalnızca güvenilir yerel cihazların bu TCP portuna erişebildiğini kontrol etmesini isteyin. Portu internete açmayın.</p></details>
 <details><summary>Bağlantı veya servis bilgileri değişti</summary><p>Uygulamaların ayarlarını ayrı ayrı güncelleyip yeniden açın. Her uygulama kendi klasöründeki config.xml dosyasını kullanır. Bu dosyaları paylaşmayın.</p></details>
 <details><summary>Nasıl günceller veya kaldırırım?</summary><p>Uygulamaları kapatın, yeni kurulumu açıp aynı klasörü ve güncellenecek uygulamaları seçin. Mevcut ayarlar korunur. Kaldırmak için Windows Ayarlar → Uygulamalar listesinden ilgili Uyumsoft uygulamasını seçin. Ayarlar ve kullanıcı dosyaları bilgisayarda kalır.</p></details>
+</section>
+<h1 id="eirsaliye" class="bolum">e-İrsaliye gönderme ve yazdırma ayarları</h1>
+<p>DepoPlus’ta irsaliye kaydedildikten sonra çıkan <b>E-İrsaliye Gönder</b> ve <b>YAZDIR</b> butonlarının çalışması için gereken ayarlar. <a href="#eirsaliye-teknik">Teknik ekip</a> sunucu kurulumunu bir kez yapar. <a href="#eirsaliye-kullanici">Kullanıcı veya danışman</a> ERP ve DepoPlus ayarlarını tamamlar.</p>
+<p class="onemli"><b>Önemli:</b> e-İrsaliye gönderebilmek için ERP’de <b>El Terminali Parametreleri → El Terminali</b> sekmesindeki <b>“E-İrsaliye Gönderilsin Mi?”</b> parametresi işaretli olmalıdır. İşaretli değilse DepoPlus’ta <b>E-İrsaliye Gönder</b> butonu çıkmaz. Parametreyi işaretledikten sonra DepoPlus’tan çıkış yapıp tekrar girin.</p>
+<section id="eirsaliye-teknik">
+<h2>Teknik ekip: sunucu kurulumu</h2>
+<h3>1. Güncellemeyi yükleyin</h3>
+<ul>
+<li>Yeni sürüm dosyalarını <b>Armoni</b>, <b>Senfoni</b> ve <b>SenfoniReports</b> sitelerine yükleyin.</li>
+<li><code>INVP_HANDSET_PARAMETERS_EDESPATCH.sql</code> veritabanı scriptini çalıştırın. Script, El Terminali Parametreleri’ne “E-İrsaliye Gönderilsin Mi?” alanını ekler.</li>
+<li>Yükleme sonrası üç sitenin uygulama havuzunu (IIS) yeniden başlatın.</li>
+</ul>
+<h3 id="eirsaliye-webconfig">2. SenfoniReports Web.config: iki ekleme</h3>
+<p>Bu iki ekleme yapılmazsa <b>YAZDIR</b> butonu e-İrsaliyede hata verir.</p>
+<p><b>a)</b> <code>&lt;appSettings&gt;</code> içine Senfoni’nin <b>FileUploads</b> klasörünün yolunu ekleyin. Yol <code>\</code> ile bitmelidir.</p>
+<pre tabindex="0"><code>&lt;add key="FileUpload" value="D:\inetpub\Senfoni\FileUploads\" /&gt;</code></pre>
+<p><b>b)</b> <code>&lt;/system.webServer&gt;</code> satırının hemen altına ekleyin:</p>
+<pre tabindex="0"><code>&lt;system.serviceModel&gt;
+  &lt;bindings&gt;
+    &lt;basicHttpBinding&gt;
+      &lt;binding name="BasicHttpBinding_IDespatchIntegration" maxBufferPoolSize="2147483647" maxBufferSize="2147483647" maxReceivedMessageSize="2147483647"&gt;
+        &lt;readerQuotas maxDepth="32" maxStringContentLength="2147483647" maxArrayLength="2147483647" maxBytesPerRead="2147483647" maxNameTableCharCount="2147483647" /&gt;
+        &lt;security mode="TransportWithMessageCredential"&gt;
+          &lt;transport clientCredentialType="None" /&gt;
+          &lt;message clientCredentialType="UserName" /&gt;
+        &lt;/security&gt;
+      &lt;/binding&gt;
+    &lt;/basicHttpBinding&gt;
+  &lt;/bindings&gt;
+  &lt;client&gt;
+    &lt;endpoint address="https://efatura-test.uyumsoft.com.tr/Services/DespatchIntegration" binding="basicHttpBinding" bindingConfiguration="BasicHttpBinding_IDespatchIntegration" contract="WayBillIntegration.IDespatchIntegration" name="BasicHttpBinding_IDespatchIntegration" /&gt;
+  &lt;/client&gt;
+&lt;/system.serviceModel&gt;</code></pre>
+<p>Adresi değiştirmenize gerek yok. Program gerçek adresi ERP’deki şirket e-İrsaliye tanımından alır.</p>
+<h3>3. Armoni Web.config: bir kontrol</h3>
+<p><code>FileUploadsPathByXslt</code> değeri, bu sunucudaki Senfoni <b>FileUploads</b> klasörünü göstermeli ve <code>\</code> ile bitmelidir.</p>
+<h3>4. Yazıcı sunucusu</h3>
+<p>Bu adımları yazıcıların bağlı olduğu Windows bilgisayarda yapın.</p>
+<ul>
+<li><b>Uyumsoft Uygulama Sunucusu</b>’nun yeni sürümünü yükleyin.</li>
+<li><b>Microsoft Edge WebView2 Runtime</b> kurun. e-İrsaliye baskısı için gereklidir.</li>
+<li>Kullanılacak yazıcıları bu bilgisayara kurun.</li>
+<li><b>Uyumsoft Uygulama Sunucusu → Ayarlar</b> ekranını doldurun:
+<ul>
+<li><b>Veritabanı bilgileri:</b> Oracle veya PostgreSQL, sunucu, kullanıcı, parola</li>
+<li><b>Rapor Url:</b> SenfoniReports adresi (örn. <code>http://raporlar.firmaniz.com/</code>)</li>
+<li><b>Sunucu Portu:</b> varsayılan <b>8888</b>. Değiştirirseniz kullanıcılara bildirin.</li>
+<li><b>Otomatik başlat:</b> işaretli</li>
+</ul></li>
+<li>Bilgisayarın güvenlik duvarında <b>Sunucu Portu</b>’nu (varsayılan 8888) yerel ağdaki cihazlar için açın. Portu internete açmayın.</li>
+</ul>
+<h3>5. Kontrol</h3>
+<ul>
+<li>Bir DepoPlus cihazında <b>Yazıcı Ayarlarını Getir</b> çalışıyor ve yazıcı listesi geliyor.</li>
+<li>Aşağıdaki <a href="#eirsaliye-kullanim">kullanım adımları</a> sorunsuz tamamlanıyor.</li>
+</ul>
+</section>
+<section id="eirsaliye-kullanici">
+<h2>Kullanıcı ve danışman: ERP ve DepoPlus ayarları</h2>
+<h3 id="eirsaliye-erp">1. ERP ayarları (bir kez)</h3>
+<ul>
+<li><b>El Terminali Parametreleri → El Terminali</b> sekmesinde <b>“E-İrsaliye Gönderilsin Mi?”</b> seçeneğini işaretleyin. İşaretli değilse DepoPlus’ta E-İrsaliye Gönder butonu çıkmaz.</li>
+<li><b>İşyeri Profili</b>’nde <b>İrsaliye Dizayn Kodu</b> seçili olsun. e-İrsaliye olmayan irsaliyelerin çıktısı bu dizaynla alınır.</li>
+<li><b>İşyeri Profili</b>’nde irsaliye <b>Hareket Kodu</b> seçili olsun. Hareket kodu <b>e-İrsaliye</b> olarak tanımlanmış olmalıdır.</li>
+<li><b>Şirket e-İrsaliye Tanımı</b>’nda entegratör adresi, kullanıcı adı ve şifre girilmiş olsun.</li>
+<li><b>e-İrsaliye Dizayn Listesi</b>’nde varsayılan bir dizayn tanımlı olsun.</li>
+<li>İrsaliye kesilecek <b>cari</b>, e-İrsaliye mükellefi olsun.</li>
+</ul>
+<h3>2. DepoPlus ayarları (her cihazda bir kez)</h3>
+<ul>
+<li><b>Ayarlar → Yazıcı Ayarları</b> ekranını açın:
+<ul>
+<li><b>Yazıcı Sunucusu:</b> yazıcı sunucusu bilgisayarının IP adresi. Teknik ekipten alın.</li>
+<li><b>Yazıcı Port:</b> <b>8888</b>. Teknik ekip farklı bir port verdiyse onu girin.</li>
+<li><b>Yazıcı Ayarlarını Getir</b>’e basın, listeden yazıcıyı seçin ve kaydedin.</li>
+</ul></li>
+<li>ERP’de parametre değiştirdiyseniz DepoPlus’tan <b>çıkış yapıp tekrar girin</b>.</li>
+</ul>
+<p>Yazdırma, DepoPlus’ın <b>tarayıcı (web)</b> sürümünden yapılamaz. El terminalini veya Windows uygulamasını kullanın.</p>
+<h3 id="eirsaliye-kullanim">3. Kullanım</h3>
+<ol>
+<li>Okutmayı yapın ve <b>DEVAM</b>’a basın.</li>
+<li>İrsaliye bilgilerini ve <b>Araç</b> sekmesini doldurup <b>KAYDET</b>’e basın. Araç sekmesindeki saati geriye almayın; e-İrsaliye gönderiminde hata verir.</li>
+<li>Ekranın altında üç buton çıkar:
+<ul>
+<li><b>E-İrsaliye Gönder:</b> irsaliye GİB’e gönderilir, buton <b>GÖNDERİLDİ</b> olur.</li>
+<li><b>YAZDIR:</b> irsaliye çıktısı seçili yazıcıdan alınır.</li>
+<li><b>TAMAM:</b> yeni irsaliye için ekran temizlenir.</li>
+</ul></li>
+</ol>
+</section>
+<section id="eirsaliye-mesajlar">
+<h2>Sık karşılaşılan mesajlar</h2>
+<div class="tablo" tabindex="0"><table>
+<thead><tr><th>Mesaj</th><th>Ne yapmalı</th></tr></thead>
+<tbody>
+<tr><td>E-İrsaliye Gönder butonu görünmüyor</td><td><a href="#eirsaliye-erp">ERP ayarlarındaki</a> parametreyi açın, DepoPlus'a tekrar girin</td></tr>
+<tr><td>"… e-İrsaliye mükellefi değildir."</td><td>Cari e-İrsaliye mükellefi değil; normal irsaliye olarak devam edin</td></tr>
+<tr><td>"Fiili sevk zamanı, düzenleme zamanından küçük olamaz."</td><td>Araç sekmesindeki saati kontrol edin</td></tr>
+<tr><td>"İşyeri profil tanımında irsaliye dizayn kodu bulunamadı."</td><td>İşyeri Profili'nde İrsaliye Dizayn Kodu seçin</td></tr>
+<tr><td>"Yazıcı bulunamadı"</td><td>Yazıcı Ayarları'nda yazıcıyı yeniden seçin; sorun sürerse teknik ekibe bildirin</td></tr>
+<tr><td>Yazıcı sunucusuna bağlanılamıyor</td><td>IP ve port (varsayılan <b>8888</b>) doğru mu kontrol edin; sorun sürerse teknik ekibe bildirin</td></tr>
+<tr><td>"Could not find default endpoint …"</td><td>Teknik ekibe bildirin (<a href="#eirsaliye-webconfig">SenfoniReports Web.config</a> eklemeleri yapılmamış)</td></tr>
+</tbody></table></div>
 </section>
 </main>
 <script src="download.js"></script>
