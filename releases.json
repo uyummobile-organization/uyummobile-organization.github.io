@@ -1,6 +1,9 @@
 {
     "app":  "DepoPlus",
     "versionNotes":  {
+                         "26.12.214":  [
+                                           "Depo Sayım ekranında ambalaj barkodu okutulduktan sonra barkod alanı otomatik olarak temizlenir."
+                                       ],
                          "26.12.213":  [
                                            "El terminalinde sevk emrinden irsaliye oluştururken nakliye şekli ve nakliyeci bilgileri otomatik doldurulur. Siparişte boş olan alanlar sevk emrinden alınır. Terminalde farklı bir seçim yaparsanız irsaliyeye sizin seçiminiz yazılır.",
                                            "Sevk Emri Üzerinden Sevk ekranında kalan miktar okutma yaptıkça güncellenir. Ayarlardan “Okutulan Satır Üste Taşınsın” seçeneğini açarsanız kısmi okutulan satırlar üste, tamamlananlar listenin sonuna taşınır.",
@@ -84,9 +87,9 @@
                     }
                 ],
     "test":  {
-                 "version":  "26.12.213",
-                 "build":  27,
-                 "date":  "2026-12-22 11:22",
+                 "version":  "26.12.214",
+                 "build":  28,
+                 "date":  "2026-12-28 16:00",
                  "sizeMB":  52.5,
                  "files":  {
                                "apk":  "test/app-debug.apk",
