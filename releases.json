@@ -101,9 +101,9 @@
                 ],
     "test":  {
                  "version":  "26.12.214",
-                 "build":  28,
-                 "date":  "2026-12-28 16:00",
-                 "sizeMB":  52.5,
+                 "build":  29,
+                 "date":  "2026-12-31 13:54",
+                 "sizeMB":  52.6,
                  "files":  {
                                "apk":  "test/app-debug.apk",
                                "zip":  "test/app-debug.zip"
